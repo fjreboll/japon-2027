@@ -1,4 +1,4 @@
-// Datos del viaje (estimaciones de diciembre de 2026)
+// Datos del viaje (estimaciones de diciembre de 2026). Edita aquí y la página se recalcula sola.
 window.JP_DATA = {
  "etapas": [
   {
@@ -407,5 +407,74 @@ window.JP_DATA = {
    "descripcion": "Viajeros",
    "fuente": ""
   }
- ]
+ ],
+ "pendientes": [
+  {
+   "id": "P1",
+   "tarea": "Ryokan en Hakone con onsen privado (28 feb y 1 mar)",
+   "plazo": "Cuanto antes",
+   "etapa": "HAK"
+  },
+  {
+   "id": "P2",
+   "tarea": "Hotel en Kioto (18–22 feb, semana de maratón)",
+   "plazo": "Cuanto antes",
+   "etapa": "KYO"
+  },
+  {
+   "id": "P3",
+   "tarea": "Hotel en Osaka cerca de la largada (26–27 feb)",
+   "plazo": "Cuanto antes",
+   "etapa": "OSA"
+  },
+  {
+   "id": "P4",
+   "tarea": "Hotel en Fukuoka (23–25 feb)",
+   "plazo": "Enero 2027",
+   "etapa": "FUK"
+  },
+  {
+   "id": "P5",
+   "tarea": "Pokémon Café Osaka (27 feb)",
+   "plazo": "~27 ene 2027",
+   "etapa": "OSA"
+  },
+  {
+   "id": "P6",
+   "tarea": "Shinkansen 18 feb · Shinagawa → Kioto",
+   "plazo": "1 mes antes",
+   "etapa": "KYO"
+  },
+  {
+   "id": "P7",
+   "tarea": "Shinkansen 23 feb · Kioto → Hakata (feriado)",
+   "plazo": "1 mes antes",
+   "etapa": "FUK"
+  },
+  {
+   "id": "P8",
+   "tarea": "Shinkansen 26 feb · Hakata → Shin-Osaka",
+   "plazo": "1 mes antes",
+   "etapa": "OSA"
+  },
+  {
+   "id": "P9",
+   "tarea": "Shinkansen 28 feb · Shin-Osaka → Odawara",
+   "plazo": "1 mes antes",
+   "etapa": "HAK"
+  },
+  {
+   "id": "P10",
+   "tarea": "Late check-out en Osaka y envío de maletas a Hakone (takkyubin)",
+   "plazo": "Al llegar a Osaka",
+   "etapa": "OSA"
+  }
+ ],
+ "kanji": {
+  "KYO": "京都",
+  "FUK": "福岡",
+  "OSA": "大阪",
+  "HAK": "箱根",
+  "TYO": "東京"
+ }
 };
