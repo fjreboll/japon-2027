@@ -99,7 +99,7 @@ a{color:var(--md-primary)}
 .kpi-v.sm{font-size:clamp(20px,2.3vw,26px);font-variation-settings:"wdth" 100,"ROND" 40}
 .kpi-s{font-size:12px;color:var(--md-on-surface-variant)}
 .kpi-cookie{align-items:center;text-align:center;background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);
-  border-radius:42% 58% 52% 48% / 48% 44% 56% 52%;animation:morph 9s ease-in-out infinite}
+  }
 .kpi-cookie .kpi-l{color:inherit;font-size:15px}
 .kpi-accent{background:var(--md-primary);color:var(--md-on-primary)}
 .kpi-accent .kpi-l,.kpi-accent .kpi-s{color:inherit;opacity:.85}
@@ -122,8 +122,10 @@ a{color:var(--md-primary)}
 .map svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .map image{image-rendering:pixelated}
 .pin{cursor:pointer}
-.pin .halo{transform-box:fill-box;transform-origin:center;transition:transform var(--dur-default) var(--spring-default)}
-.pin:hover .halo,.pin.is-on .halo{transform:scale(1.35)}
+.pin{outline:none}.pin .halo{opacity:0;transition:opacity 200ms}.pin.is-on .halo{opacity:1}
+.pin .bob{transition:transform 200ms steps(2)}.pin:hover .bob,.pin:focus-visible .bob{transform:translateY(-1.5px)}
+.pin.is-on .bob{animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateY(-1.5px)}}
+@media (prefers-reduced-motion:reduce){.pin.is-on .bob{animation:none}}
 .tip{position:absolute;pointer-events:none;z-index:3;background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);border-radius:var(--r-sm);padding:6px 10px;font-size:13px;font-weight:600;white-space:nowrap;
   box-shadow:0 2px 6px #0004}
 .fab{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border:0;border-radius:var(--r-lg);cursor:pointer;
@@ -168,7 +170,9 @@ a{color:var(--md-primary)}
 
 /* Detalle */
 .city-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.kanji{font-family:var(--jp);white-space:nowrap;letter-spacing:-.04em;font-size:34px;font-weight:700;line-height:1;width:84px;height:84px;display:grid;place-items:center;color:#fff;border-radius:var(--r-xl);flex:none}
+.kanji{position:relative;width:84px;height:84px;display:grid;place-items:center;background:#22467e;border-radius:var(--r-xl);flex:none;box-shadow:inset 0 0 0 3px color-mix(in srgb,#fff 12%,transparent)}
+.kanji svg{height:60px;width:auto;display:block;image-rendering:pixelated}
+.kanji-jp{position:absolute;right:-6px;bottom:-6px;font-family:var(--jp);font-weight:700;font-size:13px;line-height:1;color:#fff;padding:4px 6px;border-radius:var(--r-full);letter-spacing:-.02em}
 .city-name{font-size:30px;font-weight:800;line-height:1.1;font-variation-settings:"wdth" 115,"ROND" 60}
 .city-meta{font-size:14px;color:var(--md-on-surface-variant);font-weight:600}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -181,7 +185,7 @@ a{color:var(--md-primary)}
 .ov{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--md-surface-low);border-radius:var(--r-lgi);padding:14px;display:flex;gap:12px;align-items:center;
   transition:border-radius var(--dur-default) var(--spring-default)}
 .ov:hover{border-radius:var(--r-md)}
-.ov .kanji{width:52px;height:52px;font-size:20px;border-radius:var(--r-lg)}
+.ov .kanji{width:56px;height:56px;border-radius:var(--r-lg)}.ov .kanji svg{height:40px}.ov .kanji-jp{font-size:10px;padding:3px 5px}
 
 /* Hoteles */
 .hotels{display:flex;flex-direction:column;gap:12px}
@@ -251,3 +255,5 @@ a{color:var(--md-primary)}
 .notes summary{cursor:pointer;font-weight:700;color:var(--md-on-surface);display:flex;gap:8px;align-items:center}
 .foot{text-align:center;font-size:12px;color:var(--md-on-surface-variant)}
 @media print{.appbar,.fab,.scroll-btns,.tabs,.chip-row{display:none}[role=tabpanel][hidden]{display:block!important}.card,.hero{break-inside:avoid}}
+
+.party{display:flex;gap:10px;align-items:flex-end;margin-top:20px}.party svg{height:44px;width:auto;display:block;filter:drop-shadow(0 2px 0 rgb(0 0 0 / .25))}

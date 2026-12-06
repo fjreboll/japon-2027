@@ -24,7 +24,7 @@
   window.addEventListener('scroll', () => $('appbar').classList.toggle('is-scrolled', window.scrollY > 8), { passive: true });
 
   // ---------- Datos geográficos ----------
-  const M = { lon0: 129.6, lat1: 37.6, dx: 0.06, dy: 0.06 * Math.cos(34.6 * Math.PI / 180), cols: 177, rows: 95, img: 'img/map_main.png', inset: 'img/map_inset.png' };
+  const M = { lon0: 129.6, lat1: 37.6, dx: 0.025, dy: 0.025 * Math.cos(34.6 * Math.PI / 180), cols: 424, rows: 228, img: 'img/map_main.png', inset: 'img/map_inset.png' };
   const cssVar = (n) => getComputedStyle(root).getPropertyValue(n).trim();
   const CITY = (id) => cssVar('--c-' + id) || '#888';
   const S = {
@@ -51,8 +51,24 @@
     { d: '28 feb', t: ['T5'], st: ['shinosaka', 'kyoto', 'maibara', 'gifu', 'nagoya', 'toyohashi', 'hamamatsu', 'shizuoka', 'mishima', 'atami', 'odawara', 'yumoto'] },
     { d: '2 mar', t: ['T7', 'T8'], st: ['yumoto', 'odawara', 'shinyoko', 'shinagawa', 'haneda'] }
   ];
-  const LABEL = { TYO: [3, -2, 'end'], KYO: [3, -2.5, 'start'], FUK: [0, 5, 'middle'], OSA: [-3, 4, 'end'], HAK: [-3, -3, 'end'] };
-  const LABEL_SM = { TYO: [3, -3.2, 'end'], KYO: [0, -3.4, 'middle'], FUK: [-2, -3.4, 'start'], OSA: [0, 5.2, 'middle'], HAK: [0, 5.2, 'middle'] };
+  const LABEL = { TYO: [-7, -12, 'end'], KYO: [9, -8, 'start'], FUK: [8, -5, 'start'], OSA: [-9, -4, 'end'], HAK: [0, 7, 'middle'] };
+  const LABEL_SM = { TYO: [4, -17, 'end'], KYO: [0, -16, 'middle'], FUK: [0, 6, 'middle'], OSA: [0, 6, 'middle'], HAK: [-8, -4, 'end'] };
+  const SPR = {"KYO":{"pal":{"K":"#5d4b5c","R":"#d64541","Y":"#ffcf5c","W":"#f4e6c8","S":"#8a8f99"},"px":["......Y......","......Y......","......Y......","...KKKKKKK...","..K.RRRRR.K..","..KKKKKKKKK..","....RRRRR....",".KKKKKKKKKKK.","....RRRRR....","KKKKKKKKKKKKK","....RRRRR....","KKKKKKKKKKKKK","....RWYWR....","....RWYWR....",".SSSSSSSSSSS."]},"OSA":{"pal":{"G":"#2fa58f","W":"#f4f1e8","K":"#2b2f3a","S":"#8a8f99","Y":"#ffcf5c"},"px":["..Y.......Y..","..GGGGGGGGG..","....WWWWW....","...GGGGGGG...","....WKWKW....","..GGGGGGGGG..","...WWWWWWW...","..WKWWKWWKW..",".GGGGGGGGGGG.","..WWWWWWWWW..","..WKWWKWWKW..","..WWWWWWWWW..",".SSSSSSSSSSS.","SSSSSSSSSSSSS"]},"FUK":{"pal":{"S":"#c9d3e0","B":"#3f8fd6","L":"#9fd0ff","K":"#2b2f3a","Y":"#ffcf5c"},"px":["....Y....","....S....","....S....","...SBS...","...SLS...","...SBS...","..SBLBS..","..SBBBS..","..SLBBS..",".SBBLBBS.",".SBBBBBS.",".SSSSSSS.",".SBLBBBS.","SBBBLBBBS","SSSSSSSSS"]},"HAK":{"pal":{"K":"#2b2f3a","R":"#e5383b","D":"#a32628","B":"#3f8fd6","L":"#9fd0ff"},"px":["KK.........KK","KKKKKKKKKKKKK",".RRRRRRRRRRR.","...RR...RR...",".DDDDDDDDDDD.","...RR...RR...","...RR...RR...","...RR...RR...","...RR...RR...","...RR...RR...","BBBDDBBBDDBBB","LBBBBLBBBBLBB","BBLBBBBBLBBBB"]},"TYO":{"pal":{"R":"#ff5a36","W":"#f4f1e8","Y":"#ffcf5c"},"px":[".....Y.....",".....R.....",".....W.....",".....R.....","....RWR....","....RRR....","...WWWWW...","...RRRRR...","...R.R.R...","...RWWWR...","..R..R..R..","..WWWWWWW..",".R.......R.",".R.......R.","RR.......RR"]}};
+  const SPR_NAME = { KYO: 'Pagoda de Kioto', OSA: 'Castillo de Osaka', FUK: 'Fukuoka Tower', HAK: 'Torii del lago Ashi', TYO: 'Tokyo Tower' };
+  function drawSprite(g, id, outline) {
+    const s = SPR[id]; if (!s) return;
+    const filled = new Set(); s.px.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') filled.add(x + ',' + y); }));
+    const out = new Set();
+    filled.forEach((k) => { const [x, y] = k.split(',').map(Number); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = (x + a) + ',' + (y + b); if (!filled.has(q)) out.add(q); } });
+    const r = (k, f) => { const [x, y] = k.split(',').map(Number); g.append(sv('rect', { x, y, width: 1.02, height: 1.02, fill: f })); };
+    out.forEach((k) => r(k, outline || '#0b1220'));
+    s.px.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') r(x + ',' + y, s.pal[c]); }));
+  }
+  function spriteSVG(id) {
+    const s = SPR[id], h = s.px.length, w = Math.max(...s.px.map((r) => r.length));
+    const svg = sv('svg', { viewBox: `-1 -1 ${w + 2} ${h + 2}`, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': SPR_NAME[id] || id });
+    const g = sv('g', {}); svg.append(g); drawSprite(g, id); return svg;
+  }
   const isSmall = () => ($('map').clientWidth || 800) < 620;
   const STAGES = D.etapas.filter((e) => e.noches > 0).sort((a, b) => a.orden - b.orden);
 
@@ -125,7 +141,7 @@
   function targetVB(id) {
     if (id === 'ALL') return [0, 0, M.cols, M.rows];
     const e = D.etapas.find((x) => x.id === id); const [x, y] = xyLL(e.lon, e.lat);
-    const w = 64, h = w * M.rows / M.cols;
+    const w = 150, h = w * M.rows / M.cols;
     const cx = id === 'FUK' ? x + 2 : x, cy = y;
     return [Math.max(0, Math.min(M.cols - w, cx - w / 2)), Math.max(0, Math.min(M.rows - h, cy - h / 2)), w, h];
   }
@@ -133,12 +149,17 @@
     map.vb = vb; map.svg.setAttribute('viewBox', vb.join(' '));
     const px = (map.svg.clientWidth || 800) / vb[2];
     const fs = (isSmall() ? 11 : 14) / px;
-    const u = Math.min(1.4, 6.5 / px);
+    const u = Math.max(0.45, Math.min(2.4, (isSmall() ? 1.4 : 3.2) / px));
     map.labels.forEach((t) => { t.setAttribute('font-size', fs); t.setAttribute('stroke-width', fs * 0.32); });
     map.pins.forEach((p) => {
-      p.halo.setAttribute('r', 2.6 * u); p.dot.setAttribute('r', 1.9 * u); p.dot.setAttribute('stroke-width', 0.35 * u);
-      p.text.setAttribute('x', p.cx + p.L[0] * u); p.text.setAttribute('y', p.cy + p.L[1] * u);
+      p.spr.setAttribute('transform', `translate(${p.cx + 1 - p.w * u / 2},${p.cy + 1 - p.h * u}) scale(${u})`);
+      p.halo.setAttribute('x', p.cx + 1 - (p.w + 6) * u / 2); p.halo.setAttribute('y', p.cy + 1 - (p.h + 3) * u);
+      p.halo.setAttribute('width', (p.w + 6) * u); p.halo.setAttribute('height', (p.h + 5) * u); p.halo.setAttribute('stroke-width', u * 0.9);
+      p.halo.setAttribute('stroke-dasharray', `${2 * u} ${u}`);
+      p.shadow.setAttribute('x', p.cx + 1 - (p.w - 2) * u / 2); p.shadow.setAttribute('y', p.cy + 1 + 0.6 * u); p.shadow.setAttribute('width', (p.w - 2) * u); p.shadow.setAttribute('height', u);
+      p.text.setAttribute('x', p.cx + 1 + p.L[0] * u); p.text.setAttribute('y', p.cy + 1 + p.L[1] * u);
     });
+    map.u = u;
   }
   function animateVB(to) {
     cancelAnimationFrame(map.anim);
@@ -162,38 +183,44 @@
       if (hidden.has(l.id)) return;
       const g = sv('g', {});
       (l.multi || [l.st]).forEach((seg) => cells(seg).forEach(([x, y], i) => {
-        if (l.dash && i % 2) return;
-        g.append(sv('rect', { x: x + 0.3, y: y + 0.3, width: 1, height: 1, fill: '#0b1220', opacity: 0.5 }));
-        g.append(sv('rect', { x, y, width: 1, height: 1, fill: (!l.dash && i % 3 === 0) ? shade(l.color, 0.7) : l.color }));
-        if (!hit.has(x + ',' + y)) hit.set(x + ',' + y, l.name);
+        if (l.dash && i % 3 === 2) return;
+        g.append(sv('rect', { x: x + 0.8, y: y + 0.8, width: 2, height: 2, fill: '#0b1220', opacity: 0.5 }));
+        g.append(sv('rect', { x, y, width: 2, height: 2, fill: (!l.dash && i % 4 === 0) ? shade(l.color, 0.7) : l.color }));
+        for (let a = -1; a <= 2; a++) for (let b = -1; b <= 2; b++) if (!hit.has((x + a) + ',' + (y + b))) hit.set((x + a) + ',' + (y + b), l.name);
       }));
       svg.append(g);
     });
     const gs = sv('g', {});
     Object.keys(S).forEach((k) => { const [x, y] = xy(k);
-      gs.append(sv('rect', { x, y, width: 1, height: 1, fill: '#fff', stroke: '#0b1220', 'stroke-width': 0.25 }));
-      hit.set(x + ',' + y, 'Estación · ' + S[k][2]); });
+      gs.append(sv('rect', { x: x - 1, y, width: 4, height: 2, fill: '#0b1220' }));
+      gs.append(sv('rect', { x, y: y - 1, width: 2, height: 4, fill: '#0b1220' }));
+      gs.append(sv('rect', { x, y, width: 2, height: 2, fill: '#fff' }));
+      for (let a = -1; a <= 2; a++) for (let b = -1; b <= 2; b++) hit.set((x + a) + ',' + (y + b), 'Estación · ' + S[k][2]); });
     svg.append(gs);
     // minimapa
-    const s = 0.42, dyI = 0.3 * Math.cos(38 * Math.PI / 180);
-    const ins = sv('g', { transform: 'translate(2,2)' });
-    ins.append(sv('rect', { x: -0.8, y: -0.8, width: 59 * s + 1.6, height: 63 * s + 1.6, rx: 2.4, fill: '#0b1220', opacity: 0.85 }));
+    const s = 1, dyI = 0.3 * Math.cos(38 * Math.PI / 180);
+    const ins = sv('g', { transform: 'translate(6,6)' });
+    ins.append(sv('rect', { x: -2, y: -2, width: 59 * s + 4, height: 63 * s + 4, rx: 5, fill: '#0b1220', opacity: 0.9 }));
     ins.append(sv('image', { href: M.inset, width: 59 * s, height: 63 * s, preserveAspectRatio: 'none' }));
-    ins.append(sv('rect', { x: (129.6 - 128.6) / 0.3 * s, y: (45.6 - 37.6) / dyI * s, width: 10.6 / 0.3 * s, height: 4.7 / dyI * s, rx: 0.6, fill: 'none', stroke: '#FFD166', 'stroke-width': 0.6 }));
+    ins.append(sv('rect', { x: (129.6 - 128.6) / 0.3 * s, y: (45.6 - 37.6) / dyI * s, width: 10.6 / 0.3 * s, height: 4.7 / dyI * s, rx: 1, fill: 'none', stroke: '#FFD166', 'stroke-width': 1.2 }));
     svg.append(ins);
     // destinos
     D.etapas.slice().sort((a, b) => a.orden - b.orden).forEach((e) => {
       const [x, y] = xyLL(e.lon, e.lat), on = e.id === sel;
       const g = sv('g', { class: 'pin' + (on ? ' is-on' : ''), tabindex: 0, role: 'button', 'aria-label': e.ciudad + ', ' + e.fechas });
-      const halo = sv('circle', { class: 'halo', cx: x + 0.5, cy: y + 0.5, r: 2.6, fill: '#fff', opacity: 0.9 });
-      const dot = sv('circle', { cx: x + 0.5, cy: y + 0.5, r: 1.9, fill: CITY(e.id), stroke: '#0b1220', 'stroke-width': 0.35 });
-      g.append(halo, dot);
-      const L = (isSmall() ? LABEL_SM : LABEL)[e.id] || [2, 0, 'start'];
-      const t = sv('text', { x: x + L[0], y: y + L[1], 'text-anchor': L[2], 'font-weight': 750, 'font-family': 'Google Sans Flex, Google Sans, system-ui, sans-serif',
+      const s = SPR[e.id], sw = Math.max(...s.px.map((r) => r.length)), sh = s.px.length;
+      const shadow = sv('rect', { fill: '#0b1220', opacity: 0.45 });
+      const halo = sv('rect', { class: 'halo', fill: 'none', stroke: '#FFD166' });
+      const spr = sv('g', { class: 'spr' }); drawSprite(spr, e.id);
+      const bob = sv('g', { class: 'bob' }); bob.append(spr);
+      g.append(shadow, halo, bob);
+      const L = (isSmall() ? LABEL_SM : LABEL)[e.id] || [8, 0, 'start'];
+      const t = sv('text', { 'text-anchor': L[2], 'font-weight': 750, 'font-family': 'Google Sans Flex, Google Sans, system-ui, sans-serif',
         fill: '#fff', stroke: '#0b1220', 'paint-order': 'stroke', 'stroke-linejoin': 'round', 'shape-rendering': 'auto' });
       t.textContent = e.ciudad.replace(' (Haneda)', '') + (isSmall() ? '' : (e.noches ? ' · ' + e.noches + 'n' : ' ✈'));
-      g.append(t); map.labels.push(t); map.pins.push({ halo, dot, text: t, cx: x, cy: y, L });
-      for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) hit.set((x + a) + ',' + (y + b), e);
+      g.append(t); map.labels.push(t); map.pins.push({ halo, shadow, spr, text: t, cx: x, cy: y, L, w: sw, h: sh });
+      const uh = 2.4;
+      for (let a = Math.floor(x - sw * uh / 2); a <= x + sw * uh / 2 + 2; a++) for (let b = Math.floor(y - sh * uh); b <= y + 2; b++) hit.set(a + ',' + b, e);
       const go = () => select(e.id === 'TYO' ? 'HAK' : e.id);
       g.addEventListener('click', go);
       g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
@@ -206,7 +233,7 @@
       const x = Math.floor(vx + (ev.clientX - b.left) / b.width * vw), y = Math.floor(vy + (ev.clientY - b.top) / b.height * vh);
       let v = null; for (const [a, c] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { v = hit.get((x + a) + ',' + (y + c)); if (v) break; }
       if (!v) { tip.hidden = true; return; }
-      tip.textContent = typeof v === 'string' ? v : v.ciudad + ' · ' + v.fechas + (v.noches ? ' · ' + v.noches + ' noches' : '');
+      tip.textContent = typeof v === 'string' ? v : v.ciudad + ' · ' + (SPR_NAME[v.id] || '') + ' · ' + v.fechas + (v.noches ? ' · ' + v.noches + ' noches' : '');
       tip.hidden = false;
       const wb = $('map').getBoundingClientRect(), tw = tip.offsetWidth;
       let lx = ev.clientX - wb.left + 14; if (lx + tw > wb.width) lx = ev.clientX - wb.left - tw - 14;
@@ -219,10 +246,11 @@
   }
   function drawTrain(c) {
     const g = map.train; if (!g) return; g.replaceChildren(); if (!c) return;
-    const [x, y] = c;
-    g.append(sv('rect', { x: x - 1.7, y: y - 1.2, width: 4.4, height: 3.4, rx: 1.2, fill: '#0b1220' }));
-    g.append(sv('rect', { x: x - 1.2, y: y - 0.7, width: 3.4, height: 2.4, rx: 0.9, fill: '#fff' }));
-    g.append(sv('rect', { x: x - 1.2, y: y + 0.6, width: 3.4, height: 0.6, fill: '#2FA4F5' }));
+    const [x, y] = c, k = map.u || 1;
+    g.append(sv('rect', { x: x - 3 * k, y: y - 2 * k, width: 8 * k, height: 5 * k, rx: 1.5 * k, fill: '#0b1220' }));
+    g.append(sv('rect', { x: x - 2 * k, y: y - k, width: 6 * k, height: 3 * k, rx: k, fill: '#fff' }));
+    g.append(sv('rect', { x: x - 2 * k, y: y + k, width: 6 * k, height: k, fill: '#2FA4F5' }));
+    g.append(sv('rect', { x: x + 2 * k, y: y - k, width: k, height: k, fill: '#9fd0ff' }));
   }
 
   // ---------- Chips de líneas ----------
@@ -285,7 +313,7 @@
   }));
 
   // ---------- Detalle y hoteles ----------
-  function kanjiBox(id, size) { const k = el('div', 'kanji', (D.kanji || {})[id] || ''); k.style.background = CITY(id); if (size) k.style.fontSize = size; return k; }
+  function kanjiBox(id) { const k = el('div', 'kanji'); k.append(spriteSVG(id)); const j = el('span', 'kanji-jp', (D.kanji || {})[id] || ''); j.style.background = CITY(id); k.append(j); k.title = SPR_NAME[id] || ''; return k; }
   function drawDetail() {
     const box = $('detalle');
     if (sel === 'ALL') {
@@ -303,7 +331,7 @@
     }
     const e = D.etapas.find((x) => x.id === sel);
     const head = el('div', 'city-head'); const t = el('div');
-    t.append(el('div', 'city-name', e.ciudad), el('div', 'city-meta', e.fechas + ' · ' + e.noches + ' noches · ' + e.tipo));
+    t.append(el('div', 'city-name', e.ciudad), el('div', 'city-meta', e.fechas + ' · ' + e.noches + ' noches · ' + e.tipo + ' · ' + (SPR_NAME[e.id] || '')));
     head.append(kanjiBox(e.id), t);
     const ul = el('ul', 'list');
     D.itinerario.filter((r) => r.etapa === e.id || (e.id === 'HAK' && r.etapa === 'TYO')).forEach((r) => {
@@ -414,6 +442,7 @@
   }
 
   function redrawAll() { drawStages(); drawChips(); drawMap(); drawDays(); drawDetail(); drawHotels(); drawChart(); }
+  $('party').replaceChildren(...['KYO', 'FUK', 'OSA', 'HAK', 'TYO'].map(spriteSVG));
   redrawAll(); drawTables(); drawChecklist();
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawMap(); }, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setVB(map.vb));
