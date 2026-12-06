@@ -1,0 +1,70 @@
+:root{--fg:#14182a;--muted:#5b6478;--bg:#f4f1e8;--panel:#fffdf7;--line:#d9d3c3;--ink:#0d1626;--ok:#1f8a4c;--warn:#b7791f;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--fg:#eef1f7;--muted:#9aa5bd;--bg:#0b1120;--panel:#141c30;--line:#2a3550;--ink:#000;--ok:#4cc38a;--warn:#f0b44c;--bad:#ff6b5e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.jp{max-width:1200px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:22px}
+.jp-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace}
+.jp-px{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.jp-hero{background:#13213d;color:#f4f1e8;padding:22px;position:relative;overflow:hidden}
+.jp-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1px,transparent 1.5px);background-size:14px 14px;pointer-events:none}
+.jp-hero>*{position:relative}
+.jp-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffcf5c}
+.jp-title{font-size:clamp(22px,4vw,36px);font-weight:800;margin:.25em 0 .3em;text-shadow:3px 3px 0 #d64541}
+.jp-lead{margin:0 0 16px;color:#d8deea;max-width:62ch}
+.jp-lead b{color:#fff}
+.jp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.jp-kpi{background:#0d1626;border:2px solid #2c3f66;padding:10px 12px}
+.jp-kpi-l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9fb0cf}
+.jp-kpi-v{font-size:22px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.jp-kpi-s{font-size:11px;color:#9fb0cf}
+.jp-card{background:var(--panel);padding:20px}
+.jp-h2{font-size:18px;font-weight:700;margin:0 0 8px;letter-spacing:.03em}
+.jp-sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.jp-mapwrap{position:relative;background:#22467e;line-height:0}
+.jp-mapwrap svg{display:block;width:100%;height:auto}
+.jp-mapwrap image{image-rendering:pixelated}
+.jp-pin{cursor:pointer}
+.jp-pin:focus{outline:none}
+.jp-pin:focus-visible rect:first-child{stroke:#ffcf5c;stroke-width:.6}
+.jp-tip{position:absolute;pointer-events:none;background:#0d1626;color:#fff;border:2px solid #ffcf5c;padding:4px 8px;font:12px/1.3 ui-monospace,Menlo,monospace;white-space:nowrap;z-index:2}
+.jp-mapbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:12px}
+.jp-sw{display:inline-block;width:14px;height:6px;margin-right:5px;vertical-align:2px;border:1px solid var(--ink)}
+.jp-btn{font-size:12px;font-weight:700;background:#ffcf5c;color:#0d1626;border:2px solid #0d1626;box-shadow:2px 2px 0 #0d1626;padding:4px 10px;cursor:pointer}
+.jp-btn:active{transform:translate(2px,2px);box-shadow:none}
+.jp-now{font-size:12px;color:var(--muted);margin-left:8px}
+.jp-days{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin-top:14px}
+.jp-dbtn{font:inherit;border:2px solid #0d1626;padding:5px 0 4px;cursor:pointer;color:#0d1626;line-height:1.15;min-width:0}
+.jp-dbtn .n{display:block;font-size:13px;font-weight:800}
+.jp-dbtn .w{display:block;font-size:9px;text-transform:uppercase}
+.jp-dbtn.is-sel{outline:3px solid #ffcf5c;outline-offset:1px}
+.jp-dbtn.is-race{background-image:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff66 4px 8px)}
+@media (max-width:560px){.jp-days{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.jp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media (max-width:820px){.jp-two{grid-template-columns:minmax(0,1fr)}}
+.jp-city{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.jp-city-n{font-size:26px;font-weight:800}
+.jp-pill{font-size:11px;font-weight:700;padding:2px 7px;border:2px solid #0d1626;color:#0d1626;text-transform:uppercase}
+.jp-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.jp-list li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.jp-tag{font-size:11px;font-weight:700;text-align:center;padding:3px 0;background:#0d1626;color:#fff}
+.h-Maratón .jp-tag{background:#d64541}.h-Pokémon .jp-tag{background:#ffcf5c;color:#0d1626}.h-Vuelo .jp-tag{background:#3f7fd6}
+.jp-hotels{display:flex;flex-direction:column;gap:10px}
+.jp-hotel{border:2px dashed var(--line);padding:12px;background:var(--bg)}
+.jp-hotel.is-rec{border:3px solid #2e9d57;box-shadow:4px 4px 0 #2e9d57}
+.jp-htop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.jp-hname{font-weight:700;color:inherit}
+.jp-badge{font-size:10px;font-weight:700;padding:1px 6px;border:1px solid currentColor;text-transform:uppercase;margin-left:6px}
+.jp-price{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jp-meta{font-size:12px;color:var(--muted);margin:4px 0 0}
+.jp-pro{font-size:12px;margin:4px 0 0}
+.c-Certain{color:var(--ok)}.c-Likely{color:var(--warn)}.c-Guessing{color:var(--bad)}
+.jp-tablewrap{overflow-x:auto}
+.jp-table{width:100%;border-collapse:collapse;font-size:13px}
+.jp-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:3px solid var(--fg);padding:6px}
+.jp-table td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+.jp-table tr.is-rec td:first-child{font-weight:700;box-shadow:inset 4px 0 0 #2e9d57}
+.jp-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jp-notes{font-size:12px;color:var(--muted)}
+.jp-notes summary{cursor:pointer;color:var(--fg);font-weight:700}
+.jp-foot{font-size:11px;color:var(--muted);text-align:center}
+@media print{.jp-btn,.jp-now{display:none}.jp-px{box-shadow:none}}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japón 2027 · Maratones, onsen y trenes</title>
+<meta name="description" content="Itinerario 18 feb – 2 mar 2027: maratones de Kioto y Osaka, Fukuoka y Hakone, con alojamientos y trenes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="jp">
+  <header class="jp-hero jp-px" id="resumen">
+    <div class="jp-kicker jp-mono">▶ Player 2 has joined · Japón 2027</div>
+    <h1 class="jp-title jp-mono">MARATONES, ONSEN Y TRENES</h1>
+    <p class="jp-lead">18 feb – 2 mar · Kioto y Osaka con Fukuoka entre carreras y 2 noches de onsen en Hakone. Alojamiento recomendado: <b id="lead-aloj">—</b> por <b id="lead-noches">—</b> noches; vuelo y entradas ya pagados.</p>
+    <div class="jp-kpis jp-mono">
+      <div class="jp-kpi"><div class="jp-kpi-l">Noches</div><div class="jp-kpi-v" id="k-noches">—</div><div class="jp-kpi-s">4 bases</div></div>
+      <div class="jp-kpi"><div class="jp-kpi-l">Alojamiento USD</div><div class="jp-kpi-v" id="k-aloj">—</div><div class="jp-kpi-s">Habitación para 2</div></div>
+      <div class="jp-kpi"><div class="jp-kpi-l">Trenes USD</div><div class="jp-kpi-v" id="k-trans">—</div><div class="jp-kpi-s">2 personas</div></div>
+      <div class="jp-kpi"><div class="jp-kpi-l">Total USD</div><div class="jp-kpi-v" id="k-total">—</div><div class="jp-kpi-s">Sin comidas</div></div>
+    </div>
+  </header>
+
+  <section class="jp-card jp-px" id="mapa">
+    <h2 class="jp-h2 jp-mono">▣ RUTA EN TREN</h2>
+    <p class="jp-sub">Pasa el cursor por las líneas y destinos; toca un día o un destino para ver el detalle. Las vías unen las estaciones principales de cada línea.</p>
+    <div class="jp-mapwrap" id="map"></div>
+    <div class="jp-mapbar jp-mono">
+      <span><i class="jp-sw" style="background:#ff9f1c"></i>Tokaido Shinkansen</span>
+      <span><i class="jp-sw" style="background:#3fa9f5"></i>Sanyo Shinkansen</span>
+      <span><i class="jp-sw" style="background:#e5383b"></i>Keikyu (Haneda)</span>
+      <span><i class="jp-sw" style="background:#c77dff"></i>Hakone Tozan</span>
+      <span><i class="jp-sw" style="background:#ffffff"></i>Excursiones</span>
+      <span><button type="button" class="jp-btn jp-mono" id="play">▶ Recorrer el viaje</button><span class="jp-now jp-mono" id="now"></span></span>
+    </div>
+    <div class="jp-days jp-mono" id="days" role="group" aria-label="Días del viaje"></div>
+  </section>
+
+  <section class="jp-two">
+    <div class="jp-card jp-px" id="detalle"></div>
+    <div class="jp-card jp-px"><h2 class="jp-h2 jp-mono">⌂ DÓNDE DORMIR</h2><div id="hoteles"></div></div>
+  </section>
+
+  <section class="jp-card jp-px">
+    <h2 class="jp-h2 jp-mono">▤ TODOS LOS ALOJAMIENTOS</h2>
+    <p class="jp-sub">Precio por noche, habitación para dos. Borde verde = recomendado. Confianza: <span class="c-Certain">Certain</span> · <span class="c-Likely">Likely</span> · <span class="c-Guessing">Guessing</span>.</p>
+    <div class="jp-tablewrap"><table class="jp-table">
+      <thead><tr><th>Alojamiento</th><th>Zona</th><th>Elección</th><th class="jp-num">USD mín</th><th class="jp-num">USD máx</th><th>Distancia a la meta</th><th>Confianza</th></tr></thead>
+      <tbody id="t-aloj"></tbody>
+    </table></div>
+  </section>
+
+  <section class="jp-card jp-px">
+    <h2 class="jp-h2 jp-mono">▥ TRENES Y PASES</h2>
+    <div class="jp-tablewrap"><table class="jp-table">
+      <thead><tr><th>Fecha</th><th>Tramo</th><th>Servicio</th><th class="jp-num">¥ por persona</th><th>Confianza</th></tr></thead>
+      <tbody id="t-trans"></tbody>
+    </table></div>
+  </section>
+
+  <details class="jp-notes">
+    <summary>Supuestos y cómo leer los precios</summary>
+    <p>Los precios son estimaciones de diciembre de 2026 hechas con tarifas publicadas en Rakuten Travel, Expedia/Hotels.com, Kayak, Booking e Ikyu para otras fechas; no son cotizaciones para estas noches. Febrero es temporada alta en Fukuoka y las semanas de maratón suben las tarifas en Kioto y Osaka. En Kioto se suma un impuesto de alojamiento por persona y noche. Los yenes se convierten a USD con el tipo de cambio de <code>js/data.js</code>. El mapa es ilustrativo: costas de Natural Earth en celdas de ~6 km, relieve sugerido por distancia a la costa y vías unidas por sus estaciones principales.</p>
+  </details>
+  <footer class="jp-foot jp-mono">Datos editables en <code>js/data.js</code> · Mapa base © Natural Earth (dominio público)</footer>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
